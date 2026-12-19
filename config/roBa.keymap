@@ -209,10 +209,8 @@
             bindings = <&lang2_mo5>, <&kp>;
         };
 
-        // 右親指の一番右下キー: 長押し=Handy の音声入力(F13)、タップ=なし
-        // タップ側を &none にしてあるので、誤って短く押しても破壊的な入力(Enter/Backspace/Delete等)にならない。
+        // 右人差し指ホームの内側キー: タップ=B / 長押し=Handy の音声入力(F13)
         // F13 は文字を出力しないので、押しっぱなし・キーリピートでも Space のように漏れない。
-        // hold-tap は #binding-cells=2 固定。タップ側(&none)はパラメータを無視するので、呼び出しは「&voice_ht F13 0」。
         voice_ht: voice_ht {
             compatible = "zmk,behavior-hold-tap";
             label = "VOICE_HT";
@@ -220,7 +218,7 @@
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
             quick-tap-ms = <150>;
-            bindings = <&kp>, <&none>;
+            bindings = <&kp>, <&kp>;
         };
     };
 
@@ -230,9 +228,9 @@
         DEFAULT {
             bindings = <
 &kp Q               &kp W         &kp E             &kp R        &kp T                                                    &kp Y        &kp U  &kp I      &kp O    &kp P
-&mt LEFT_CONTROL A  &kp S         &kp D             &kp F        &kp G        &kp LS(LG(NUMBER_4))      &kp B             &kp H        &kp J  &lt 2 K    &kp L    &lt 1 SEMICOLON
+&mt LEFT_CONTROL A  &kp S         &kp D             &kp F        &kp G        &kp LS(LG(NUMBER_4))      &voice_ht F13 B             &kp H        &kp J  &lt 2 K    &kp L    &lt 1 SEMICOLON
 &mt LEFT_SHIFT Z    &kp X         &kp C             &kp V        &kp B        &lt 4 LANGUAGE_2          &lt 4 LANGUAGE_1  &kp N        &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
-&lt 8 LG(SPACE)     &kp LEFT_ALT  &kp LEFT_COMMAND  &lt 5 SPACE  &lt 6 SPACE  &lt 7 ESCAPE              &kp BACKSPACE     &lt 3 ENTER                             &voice_ht F13 0
+&lt 8 LG(SPACE)     &kp LEFT_ALT  &kp LEFT_COMMAND  &lt 5 SPACE  &lt 6 SPACE  &lt 7 ESCAPE              &kp BACKSPACE     &lt 3 ENTER                             &lt 9 DELETE
             >;
 
             sensor-bindings = <&encoder_ws_cycle>;
@@ -317,7 +315,7 @@
 &kp F1  &kp F2  &kp F3  &kp F4  &kp F5                      &kp F8  &kp F9  &kp F10  &kp F11  &kp F12
 &trans  &trans  &trans  &trans  &trans  &trans      &kp F6  &kp F7  &trans  &trans   &trans   &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans   &trans   &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                            &to 9
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                            &trans
             >;
 
             label = "Functions";
@@ -328,7 +326,7 @@
 &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp K_SCREENSAVER                              &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
 &trans                &trans                &trans             &trans           &trans             &trans      &bt BT_CLR      &trans        &bt BT_NXT    &bt BT_PRV    &trans        &trans
 &trans                &trans                &trans             &trans           &trans             &trans      &trans          &trans        &trans        &trans        &trans        &trans
-&trans                &trans                &trans             &trans           &trans             &trans      &bt BT_CLR_ALL  &trans                                                  &to 0
+&trans                &trans                &trans             &trans           &trans             &trans      &bt BT_CLR_ALL  &trans                                                  &trans
             >;
 
             label = "OS";
