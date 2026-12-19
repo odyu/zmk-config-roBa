@@ -72,6 +72,13 @@
             bindings = <&slim_arrow>;
             key-positions = <31 32>;
         };
+
+        // Handy の音声入力（Alt+Space 押しっぱなし = push-to-talk）
+        // 右親指の2キー（BACKSPACE + ENTER）を同時に押している間だけ発動する
+        voice_input {
+            bindings = <&kp LA(SPACE)>;
+            key-positions = <40 41>;
+        };
     };
 
     macros {
