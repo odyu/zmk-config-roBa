@@ -212,10 +212,11 @@
         // 右親指の一番右下キー: 長押し=Handy の音声入力(F13)、タップ=なし
         // タップ側を &none にしてあるので、誤って短く押しても破壊的な入力(Enter/Backspace/Delete等)にならない。
         // F13 は文字を出力しないので、押しっぱなし・キーリピートでも Space のように漏れない。
+        // hold-tap は #binding-cells=2 固定。タップ側(&none)はパラメータを無視するので、呼び出しは「&voice_ht F13 0」。
         voice_ht: voice_ht {
             compatible = "zmk,behavior-hold-tap";
             label = "VOICE_HT";
-            #binding-cells = <1>;
+            #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
             quick-tap-ms = <150>;
@@ -231,7 +232,7 @@
 &kp Q               &kp W         &kp E             &kp R        &kp T                                                    &kp Y        &kp U  &kp I      &kp O    &kp P
 &mt LEFT_CONTROL A  &kp S         &kp D             &kp F        &kp G        &kp LS(LG(NUMBER_4))      &kp B             &kp H        &kp J  &lt 2 K    &kp L    &lt 1 SEMICOLON
 &mt LEFT_SHIFT Z    &kp X         &kp C             &kp V        &kp B        &lt 4 LANGUAGE_2          &lt 4 LANGUAGE_1  &kp N        &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
-&lt 8 LG(SPACE)     &kp LEFT_ALT  &kp LEFT_COMMAND  &lt 5 SPACE  &lt 6 SPACE  &lt 7 ESCAPE              &kp BACKSPACE     &lt 3 ENTER                             &voice_ht F13
+&lt 8 LG(SPACE)     &kp LEFT_ALT  &kp LEFT_COMMAND  &lt 5 SPACE  &lt 6 SPACE  &lt 7 ESCAPE              &kp BACKSPACE     &lt 3 ENTER                             &voice_ht F13 0
             >;
 
             sensor-bindings = <&encoder_ws_cycle>;
